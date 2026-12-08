@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RE:SET — Pause. Reflect. Recover. Restart.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">↻</span>
+        <div class="logo-text">
+          <h1>RE:SET</h1>
+          <p class="tagline">Pause. Reflect. Recover. Restart.</p>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="tracker">
+        <span class="nav-icon">📝</span>
+        <span>Daily Tracker</span>
+      </button>
+      <button class="nav-item" data-page="risk">
+        <span class="nav-icon">⚠️</span>
+        <span>Risk Monitor</span>
+      </button>
+      <button class="nav-item" data-page="recovery">
+        <span class="nav-icon">🌱</span>
+        <span>Recovery Planner</span>
+      </button>
+      <button class="nav-item" data-page="progress">
+        <span class="nav-icon">📈</span>
+        <span>Progress</span>
+      </button>
+      <button class="nav-item" data-page="wellness">
+        <span class="nav-icon">🧘</span>
+        <span>Wellness Corner</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <span class="user-avatar" id="userAvatar">S</span>
+        <span id="sidebarUserName">Student</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications" title="Notifications">
+          🔔
+          <span class="badge" id="notifBadge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Notifications Panel -->
+    <div class="notif-panel" id="notifPanel" hidden>
+      <div class="notif-header">
+        <h3>Alerts & Reminders</h3>
+        <button class="text-btn" id="clearNotifs">Clear all</button>
+      </div>
+      <div class="notif-list" id="notifList">
+        <p class="empty-state">No new alerts. Keep tracking your wellness!</p>
+      </div>
+    </div>
+
+    <!-- PAGE: Dashboard -->
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-block">
+        <div>
+          <h2 id="greeting">Good day!</h2>
+          <p class="date-line" id="currentDate"></p>
+        </div>
+        <div class="risk-pill" id="dashRiskPill">
+          <span class="risk-dot"></span>
+          <span id="dashRiskLabel">Low Risk</span>
+        </div>
+      </div>
+
+      <div class="sample-banner" id="sampleBanner" hidden>
+        <span>📌 Showing sample data so you can explore the app. Your real entries will replace these once you start logging.</span>
+        <button class="text-btn" id="clearSampleBtn">Clear sample data</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Avg Study Hours</div>
+          <div class="stat-value" id="statStudy">—</div>
+          <div class="stat-sub">last 7 days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Sleep</div>
+          <div class="stat-value" id="statSleep">—</div>
+          <div class="stat-sub">last 7 days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Current Stress</div>
+          <div class="stat-value" id="statStress">—</div>
+          <div class="stat-sub" id="statStressLabel">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Entries Logged</div>
+          <div class="stat-value" id="statEntries">0</div>
+          <div class="stat-sub">total records</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card chart-card">
+          <h3>Weekly Study & Sleep</h3>
+          <div class="chart-wrap">
+            <canvas id="dashStudySleepChart"></canvas>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <h3>Stress Trend</h3>
+          <div class="chart-wrap">
+            <canvas id="dashStressChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Today’s Wellness Snapshot</h3>
+        <div class="snapshot" id="todaySnapshot">
+          <p class="empty-state">No entry for today yet. Head to Daily Tracker to log how you’re doing.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Tips</h3>
+        <ul class="tips-list" id="quickTips">
+          <li>Log consistently — even short notes help you spot patterns.</li>
+          <li>Aim for 7–9 hours of sleep on school nights when possible.</li>
+          <li>Short breaks every 45–60 minutes can improve focus.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PAGE: Daily Tracker -->
+    <section class="page" id="page-tracker">
+      <div class="page-header">
+        <h2>Daily Burnout Tracker</h2>
+        <p class="subtitle">Record how your academic day felt. Honest entries lead to better insights.</p>
+      </div>
+
+      <div class="card form-card">
+        <form id="entryForm">
+          <input type="hidden" id="editId" value="">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="entryDate">Date</label>
+              <input type="date" id="entryDate" required>
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="studyHours">Study Hours</label>
+              <input type="number" id="studyHours" min="0" max="24" step="0.25" placeholder="e.g. 4.5" required>
+              <span class="hint">Hours spent studying (decimals ok)</span>
+            </div>
+            <div class="form-group">
+              <label for="sleepHours">Sleep Duration (hrs)</label>
+              <input type="number" id="sleepHours" min="0" max="24" step="0.25" placeholder="e.g. 7" required>
+              <span class="hint">Hours slept last night</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Stress Level <span id="stressDisplay">5</span>/10</label>
+            <input type="range" id="stressLevel" min="1" max="10" value="5">
+            <div class="scale-labels">
+              <span>1–3 Low</span>
+              <span>4–6 Moderate</span>
+              <span>7–8 High</span>
+              <span>9–10 Very High</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>How are you feeling?</label>
+            <div class="chip-group" id="emotionGroup">
+              <button type="button" class="chip" data-value="Happy">😊 Happy</button>
+              <button type="button" class="chip" data-value="Motivated">💪 Motivated</button>
+              <button type="button" class="chip" data-value="Calm">😌 Calm</button>
+              <button type="button" class="chip" data-value="Tired">😴 Tired</button>
+              <button type="button" class="chip" data-value="Stressed">😰 Stressed</button>
+              <button type="button" class="chip" data-value="Overwhelmed">😩 Overwhelmed</button>
+              <button type="button" class="chip" data-value="Anxious">😟 Anxious</button>
+              <button type="button" class="chip" data-value="Unmotivated">😑 Unmotivated</button>
+            </div>
+            <input type="hidden" id="emotion" required>
+          </div>
+
+          <div class="form-group">
+            <label>Academic Workload</label>
+            <div class="chip-group" id="workloadGroup">
+              <button type="button" class="chip" data-value="Light">Light</button>
+              <button type="button" class="chip" data-value="Moderate">Moderate</button>
+              <button type="button" class="chip" data-value="Heavy">Heavy</button>
+              <button type="button" class="chip" data-value="Very Heavy">Very Heavy</button>
+            </div>
+            <input type="hidden" id="workload" required>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Notes / Reflection (optional)</label>
+            <textarea id="notes" rows="3" placeholder="How did your day go? Any challenges or wins?"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="saveBtn">Save Entry</button>
+            <button type="button" class="btn secondary" id="cancelEditBtn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h3>Your Entries</h3>
+          <span class="muted" id="entryCount">0 entries</span>
+        </div>
+        <div class="entries-list" id="entriesList">
+          <p class="empty-state">No entries yet. Log your first day above!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Risk Monitor -->
+    <section class="page" id="page-risk">
+      <div class="page-header">
+        <h2>Burnout Risk Monitor</h2>
+        <p class="subtitle">An informational wellness indicator based on your recent logs — not a medical diagnosis.</p>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Important:</strong> RE:SET provides general wellness insights only. It does not diagnose burnout or any medical condition. If you are struggling, please talk to a trusted adult, counselor, or healthcare professional.
+      </div>
+
+      <div class="risk-hero" id="riskHero">
+        <div class="risk-level-badge" id="riskLevelBadge">LOW RISK</div>
+        <p id="riskSummary">Based on your recent entries, your habits look manageable. Keep balancing study and rest.</p>
+      </div>
+
+      <div class="card">
+        <h3>What We’re Looking At</h3>
+        <div class="factors" id="riskFactors">
+          <div class="factor">
+            <span class="factor-label">Study load</span>
+            <span class="factor-status" id="factorStudy">—</span>
+          </div>
+          <div class="factor">
+            <span class="factor-label">Sleep</span>
+            <span class="factor-status" id="factorSleep">—</span>
+          </div>
+          <div class="factor">
+            <span class="factor-label">Stress levels</span>
+            <span class="factor-status" id="factorStress">—</span>
+          </div>
+          <div class="factor">
+            <span class="factor-label">Emotional signals</span>
+            <span class="factor-status" id="factorEmotion">—</span>
+          </div>
+          <div class="factor">
+            <span class="factor-label">Workload</span>
+            <span class="factor-status" id="factorWorkload">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Risk History</h3>
+        <div class="chart-wrap">
+          <canvas id="riskHistoryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Supportive Alerts</h3>
+        <div id="riskAlerts">
+          <p class="empty-state">No concerning patterns detected right now. Nice work staying balanced!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Recovery Planner -->
+    <section class="page" id="page-recovery">
+      <div class="page-header">
+        <h2>Personalized Recovery Planner</h2>
+        <p class="subtitle">Flexible suggestions based on your recent patterns. Adjust them to fit your life.</p>
+      </div>
+
+      <div class="card" id="recoveryIntro">
+        <p id="recoveryMessage">Log a few days of data so we can tailor recovery ideas for you. In the meantime, try the general wellness tips below.</p>
+      </div>
+
+      <div class="card">
+        <h3>Recommended Activities</h3>
+        <div class="recovery-list" id="recoveryList"></div>
+      </div>
+
+      <div class="card">
+        <h3>Daily Recovery Goals</h3>
+        <div class="checklist" id="recoveryChecklist"></div>
+        <button class="btn secondary" id="resetChecklistBtn" style="margin-top: 1rem;">Reset checklist for today</button>
+      </div>
+
+      <div class="card">
+        <h3>Progress Today</h3>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="recoveryProgressBar"></div>
+        </div>
+        <p class="muted" id="recoveryProgressText">0 of 0 goals completed</p>
+      </div>
+    </section>
+
+    <!-- PAGE: Progress -->
+    <section class="page" id="page-progress">
+      <div class="page-header">
+        <h2>Progress & History</h2>
+        <p class="subtitle">See how your study, sleep, stress, and mood have changed over time.</p>
+      </div>
+
+      <div class="filter-row">
+        <label>Range:</label>
+        <select id="progressRange">
+          <option value="7">Last 7 days</option>
+          <option value="14">Last 14 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="all">All time</option>
+        </select>
+      </div>
+
+      <div class="card-grid">
+        <div class="card chart-card">
+          <h3>Study Hours</h3>
+          <div class="chart-wrap"><canvas id="progStudyChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Sleep Hours</h3>
+          <div class="chart-wrap"><canvas id="progSleepChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Stress Level</h3>
+          <div class="chart-wrap"><canvas id="progStressChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Emotion Frequency</h3>
+          <div class="chart-wrap"><canvas id="progEmotionChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Weekly / Monthly Snapshot</h3>
+        <div class="summary-grid" id="progressSummary">
+          <div class="summary-item"><span class="label">Avg study</span><span class="val" id="sumStudy">—</span></div>
+          <div class="summary-item"><span class="label">Avg sleep</span><span class="val" id="sumSleep">—</span></div>
+          <div class="summary-item"><span class="label">Avg stress</span><span class="val" id="sumStress">—</span></div>
+          <div class="summary-item"><span class="label">Most common mood</span><span class="val" id="sumMood">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Wellness Corner -->
+    <section class="page" id="page-wellness">
+      <div class="page-header">
+        <h2>Wellness Corner</h2>
+        <p class="subtitle">Short practices to reset your mind and body between study sessions.</p>
+      </div>
+
+      <div class="card wellness-hero">
+        <h3>Guided Breathing</h3>
+        <p>Follow the circle. Breathe in as it expands, out as it shrinks.</p>
+        <div class="breath-container">
+          <div class="breath-circle" id="breathCircle">
+            <span id="breathText">Tap Start</span>
+          </div>
+        </div>
+        <div class="breath-controls">
+          <button class="btn primary" id="breathStart">Start</button>
+          <button class="btn secondary" id="breathStop" disabled>Stop</button>
+        </div>
+        <p class="muted">4 seconds in · 4 seconds hold · 4 seconds out · 4 seconds rest</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Study Break Timer</h3>
+          <p>Take a short, intentional break.</p>
+          <div class="timer-display" id="timerDisplay">05:00</div>
+          <div class="timer-presets">
+            <button class="chip" data-mins="5">5 min</button>
+            <button class="chip" data-mins="10">10 min</button>
+            <button class="chip" data-mins="15">15 min</button>
+          </div>
+          <div class="breath-controls">
+            <button class="btn primary" id="timerStart">Start Timer</button>
+            <button class="btn secondary" id="timerReset">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Mindfulness Moment</h3>
+          <p id="mindfulnessPrompt">Notice five things you can see right now. Take your time.</p>
+          <button class="btn secondary" id="newMindfulness">New prompt</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Positive Daily Reminders</h3>
+        <div class="reminders" id="remindersList">
+          <blockquote>“Progress, not perfection.”</blockquote>
+          <blockquote>“Rest is part of the work.”</blockquote>
+          <blockquote>“You don’t have to do everything today.”</blockquote>
+        </div>
+        <button class="btn secondary" id="shuffleReminders">Shuffle reminders</button>
+      </div>
+    </section>
+
+    <!-- PAGE: Settings -->
+    <section class="page" id="page-settings">
+      <div class="page-header">
+        <h2>Settings</h2>
+        <p class="subtitle">Personalize your experience. All data stays on this device.</p>
+      </div>
+
+      <div class="card">
+        <h3>Profile</h3>
+        <div class="form-group">
+          <label for="userName">Display name</label>
+          <input type="text" id="userName" placeholder="Your name" maxlength="40">
+        </div>
+        <div class="form-group">
+          <label for="userGoal">Daily study goal (hours)</label>
+          <input type="number" id="userGoal" min="0" max="16" step="0.5" value="4">
+        </div>
+        <button class="btn primary" id="saveSettings">Save preferences</button>
+      </div>
+
+      <div class="card">
+        <h3>Data & Privacy</h3>
+        <p class="muted">RE:SET stores everything in your browser’s local storage. Nothing is sent to a server. Clearing browser data will erase your records.</p>
+        <div class="settings-actions">
+          <button class="btn secondary" id="exportData">Export data (JSON)</button>
+          <button class="btn danger" id="clearAllData">Clear all data</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>About RE:SET</h3>
+        <p><strong>RE:SET</strong> — Pause. Reflect. Recover. Restart.</p>
+        <p class="muted">A student-centered academic burnout tracking and recovery planning platform. Built to support early awareness and healthier study habits. Not a medical tool.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
