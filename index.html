@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RE:SET — Student Wellness Workspace</title>
+  <meta name="theme-color" content="#edf2ee">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </span>
+        <div class="logo-text">
+          <h1>RE:SET</h1>
+          <p class="tagline">Pause. Reflect. Recover. Restart.</p>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <p class="nav-caption">YOUR WORKSPACE</p>
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon" aria-hidden="true">
+          <!-- layout-dashboard -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        </span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-page="tracker">
+        <span class="nav-icon" aria-hidden="true">
+          <!-- clipboard-pen-line -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8 12h8"/><path d="M8 16h6"/><path d="m16.5 13.5 1.5 1.5 2.5-2.5"/></svg>
+        </span>
+        <span>Daily Check-in</span>
+      </button>
+      <button class="nav-item" data-page="planner"><span class="nav-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"/></svg></span><span>Academic Planner</span></button>
+      <p class="nav-caption">REFLECT &amp; RECOVER</p>
+      <button class="nav-item" data-page="risk">
+        <span class="nav-icon" aria-hidden="true">
+          <!-- shield-alert -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        </span>
+        <span>Wellness Insights</span>
+      </button>
+      <button class="nav-item" data-page="recovery">
+        <span class="nav-icon" aria-hidden="true">
+          <!-- sprout -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+        </span>
+        <span>Recovery Planner</span>
+      </button>
+      <button class="nav-item" data-page="progress">
+        <span class="nav-icon" aria-hidden="true">
+          <!-- chart-no-axes-combined -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>
+        </span>
+        <span>History &amp; Trends</span>
+      </button>
+      <button class="nav-item" data-page="wellness">
+        <span class="nav-icon" aria-hidden="true">
+          <!-- heart-handshake -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></svg>
+        </span>
+        <span>Wellness Toolkit</span>
+      </button>
+      <p class="nav-caption">PREFERENCES</p>
+      <button class="nav-item" data-page="settings">
+        <span class="nav-icon" aria-hidden="true">
+          <!-- sliders-horizontal -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+        </span>
+        <span>Settings</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer"><p class="local-label"><span></span> Private, on this device</p>
+      <div class="user-chip">
+        <span class="user-avatar" id="userAvatar">S</span>
+        <span id="sidebarUserName">Student</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main" id="mainContent" tabindex="-1">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+      <div class="topbar-title" id="pageTitle">Home</div>
+      <div class="topbar-actions">
+        <!-- Theme toggle -->
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle light / dark mode">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <!-- Notifications -->
+        <div class="notif-wrap" id="notifWrap">
+          <button class="icon-btn" id="notifBtn" aria-label="Notifications" title="Notifications" aria-expanded="false" aria-controls="notifPanel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="badge" id="notifBadge" hidden>0</span>
+          </button>
+          <div class="notif-panel" id="notifPanel" role="dialog" aria-label="Alerts and reminders" hidden>
+            <div class="notif-header">
+              <h3>Alerts &amp; Reminders</h3>
+              <button type="button" class="text-btn" id="clearNotifs">Clear all</button>
+            </div>
+            <div class="notif-list" id="notifList">
+              <p class="empty-state">No reminders at the moment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE: Dashboard -->
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-block">
+        <div><p class="eyebrow">YOUR PERSONAL SPACE</p><h2 id="greeting">Good day!</h2><p class="date-line" id="currentDate"></p></div>
+        <div class="risk-pill" id="dashRiskPill"><span class="risk-dot"></span><span id="dashRiskLabel">No entries yet</span></div>
+      </div>
+      <div class="home-hero">
+        <div class="hero-copy"><p class="hero-kicker">A MOMENT FOR YOU</p><h2>Make room for<br>what matters.</h2><p>Reflect on your day, organize your schoolwork, and make time to rest.</p><button type="button" class="btn hero-button" data-go="tracker" id="checkinCTA">Start daily check-in <span aria-hidden="true">↗</span></button></div>
+        <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 280 210" fill="none"><circle cx="152" cy="105" r="92" stroke="white" stroke-opacity=".18"/><circle cx="152" cy="105" r="70" stroke="white" stroke-opacity=".24"/><circle cx="152" cy="105" r="48" fill="#d6e5c4" fill-opacity=".9"/><path d="M152 153C148 122 130 100 105 92C104 123 121 143 152 153ZM152 153C154 116 175 92 207 80C207 118 188 145 152 153Z" fill="#7da995"/><path d="M152 153V67M152 153L120 111M152 153L185 103" stroke="#315d53" stroke-width="2.5" stroke-linecap="round"/><path d="M152 99C133 85 132 67 151 48C172 67 172 85 152 99Z" fill="#eff2cf"/><path d="M80 45v14M73 52h14M229 139v16M221 147h16" stroke="#f6efc8" stroke-width="2" stroke-linecap="round"/><circle cx="221" cy="49" r="3" fill="#f6efc8"/></svg></div>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">YOUR WEEK IN VIEW</p><h3>Recent activity</h3></div><button class="text-btn" data-go="progress" type="button">View history →</button></div>
+      <div class="sample-banner" id="sampleBanner" hidden><span>Old demonstration records are excluded from your personal data.</span><button type="button" class="text-btn" id="clearSampleBtn">Remove sample records</button></div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/><path d="M8 7h8M8 11h6"/></svg></div><div class="stat-label">Avg Study Hours</div>
+          <div class="stat-value" id="statStudy">—</div>
+          <div class="stat-sub">last 7 days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a8 8 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></div><div class="stat-label">Avg Sleep</div>
+          <div class="stat-value" id="statSleep">—</div>
+          <div class="stat-sub">last 7 days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><div class="stat-label">Latest stress</div>
+          <div class="stat-value" id="statStress">—</div>
+          <div class="stat-sub" id="statStressLabel">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11h6M9 15h6"/></svg></div><div class="stat-label">Entries Logged</div>
+          <div class="stat-value" id="statEntries">0</div>
+          <div class="stat-sub">total records</div>
+        </div>
+      </div>
+
+      <div class="home-actions">
+        <div class="card action-card"><div class="action-icon">01</div><div><h3>Plan your schoolwork</h3><p id="homeTasks">Keep your deadlines in one place.</p><button class="text-btn" data-go="planner" type="button">Open academic planner →</button></div></div>
+        <div class="card action-card"><div class="action-icon alt">02</div><div><h3>Take a moment to reset</h3><p>Choose an activity or a short break that works for you.</p><button class="text-btn" data-go="recovery" type="button">Explore recovery ideas →</button></div></div>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">REFLECT</p><h3>Weekly patterns</h3></div></div>
+      <p class="muted coverage" id="weekCoverage">No check-ins this week yet.</p>
+      <div class="card-grid">
+        <div class="card chart-card">
+          <h3>Weekly Study &amp; Sleep</h3>
+          <div class="chart-wrap">
+            <canvas id="dashStudySleepChart"></canvas>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <h3>Stress Trend</h3>
+          <div class="chart-wrap">
+            <canvas id="dashStressChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Today’s Wellness Snapshot</h3>
+        <div class="snapshot" id="todaySnapshot">
+          <p class="empty-state">No entry for today yet. Head to <strong>Daily Check-in</strong> to log how you’re doing — it only takes a minute.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Tips</h3>
+        <ul class="tips-list" id="quickTips">
+          <li>Log consistently — even short notes help you spot patterns.</li>
+          <li>Teenagers generally need 8–10 hours of sleep per 24 hours.</li>
+          <li>Short breaks every 45–60 minutes can improve focus.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PAGE: Daily Tracker -->
+    <section class="page" id="page-tracker">
+      <div class="page-header">
+        <h2>Daily Check-in</h2>
+        <p class="subtitle">Record how your academic day felt. Honest entries lead to better insights — there’s no right or wrong answer.</p>
+      </div>
+
+      <div class="card form-card">
+        <form id="entryForm">
+          <input type="hidden" id="editId" value="">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="entryDate">Date</label>
+              <input type="date" id="entryDate" required>
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="studyHours">Study Hours</label>
+              <input type="number" id="studyHours" min="0" max="24" step="0.25" placeholder="e.g. 4.5" required>
+              <span class="hint">Hours spent studying (decimals ok)</span>
+            </div>
+            <div class="form-group">
+              <label for="sleepHours">Sleep Duration (hrs)</label>
+              <input type="number" id="sleepHours" min="0" max="24" step="0.25" placeholder="e.g. 8.5" required>
+              <span class="hint">Hours slept last night</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="stressLevel">Stress Level <span id="stressDisplay">5</span>/10</label>
+            <input type="range" id="stressLevel" min="1" max="10" value="5">
+            <div class="scale-labels">
+              <span>1–3 Low</span>
+              <span>4–6 Moderate</span>
+              <span>7–8 High</span>
+              <span>9–10 Very High</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>How are you feeling?</label>
+            <div class="chip-group" id="emotionGroup" role="group" aria-label="Emotion">
+              <button type="button" class="chip" data-value="Happy">Happy</button>
+              <button type="button" class="chip" data-value="Motivated">Motivated</button>
+              <button type="button" class="chip" data-value="Calm">Calm</button>
+              <button type="button" class="chip" data-value="Tired">Tired</button>
+              <button type="button" class="chip" data-value="Stressed">Stressed</button>
+              <button type="button" class="chip" data-value="Overwhelmed">Overwhelmed</button>
+              <button type="button" class="chip" data-value="Anxious">Anxious</button>
+              <button type="button" class="chip" data-value="Unmotivated">Unmotivated</button>
+            </div>
+            <input type="hidden" id="emotion" required>
+          </div>
+
+          <div class="form-group">
+            <label>Academic Workload</label>
+            <div class="chip-group" id="workloadGroup" role="group" aria-label="Academic workload">
+              <button type="button" class="chip" data-value="Light">Light</button>
+              <button type="button" class="chip" data-value="Moderate">Moderate</button>
+              <button type="button" class="chip" data-value="Heavy">Heavy</button>
+              <button type="button" class="chip" data-value="Very Heavy">Very Heavy</button>
+            </div>
+            <input type="hidden" id="workload" required>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Notes / Reflection <span class="optional">(optional)</span></label>
+            <textarea id="notes" rows="3" maxlength="1000" placeholder="How did your day go? Any challenges or wins?"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="saveBtn">Save Entry</button>
+            <button type="button" class="btn secondary" id="cancelEditBtn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h3>Your Entries</h3>
+          <span class="muted" id="entryCount">0 entries</span>
+        </div>
+        <div class="entries-list" id="entriesList">
+          <p class="empty-state">No entries yet. Log your first day above — you’ve got this!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-planner">
+      <div class="page-header"><p class="eyebrow">PLAN WITH FLEXIBILITY</p><h2>Academic Planner</h2><p class="subtitle">Organize your deadlines and choose a manageable next step. Rest and other commitments come first.</p></div>
+      <div class="planner-layout">
+        <div class="card form-card"><h3>Add a school task</h3><form id="taskForm"><input type="hidden" id="taskEditId"><div class="form-group"><label for="taskTitle">Task or assignment</label><input id="taskTitle" type="text" required maxlength="100" placeholder="e.g. Physics review"></div><div class="form-group"><label for="taskDate">Due date</label><input id="taskDate" type="date" required></div><div class="form-row two-col"><div class="form-group"><label for="taskMinutes">Estimated minutes</label><input id="taskMinutes" type="number" required min="5" max="600" step="5" value="30"></div><div class="form-group"><label for="taskPriority">Priority</label><select id="taskPriority"><option value="normal">Normal</option><option value="high">Important</option></select></div></div><div class="form-actions"><button class="btn primary" id="taskSave" type="submit">Add task</button><button class="btn secondary" id="taskCancel" type="button" hidden>Cancel</button></div></form></div>
+        <div class="card planner-suggestion"><p class="eyebrow">YOUR AVAILABLE TIME</p><h3>Make a flexible plan</h3><p class="muted">Choose time you already have available, after rest and other commitments.</p><div class="form-group"><label for="availableMinutes">Available minutes</label><select id="availableMinutes"><option value="0">No time today</option><option value="30" selected>30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option></select></div><div id="suggestedPlan" aria-live="polite"></div></div>
+      </div>
+      <div class="card"><div class="card-header-row"><h3>Your tasks</h3><span class="muted" id="taskCount">0 pending</span></div><div id="taskList" class="entries-list"></div></div>
+    </section>
+
+    <!-- PAGE: Risk Monitor -->
+    <section class="page" id="page-risk">
+      <div class="page-header">
+        <h2>Wellness Insights</h2>
+        <p class="subtitle">Understand the patterns in your own check-ins, without a risk score or diagnosis.</p>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Important:</strong> RE:SET provides general wellness insights only. It does not diagnose burnout or any medical condition. If you are struggling, please talk to a trusted adult, counselor, or healthcare professional.
+      </div>
+
+      <div class="risk-hero" id="riskHero">
+        <div class="risk-level-badge" id="riskLevelBadge">NO ENTRIES YET</div>
+        <p id="riskSummary">Your recent check-ins will appear here.</p>
+      </div>
+
+      <div class="card">
+        <h3>Your recorded patterns</h3>
+        <div class="factors" id="riskFactors">
+          <div class="factor">
+            <span class="factor-label">Study load</span>
+            <span class="factor-status" id="factorStudy">—</span>
+          </div>
+          <div class="factor">
+            <span class="factor-label">Sleep</span>
+            <span class="factor-status" id="factorSleep">—</span>
+          </div>
+          <div class="factor">
+            <span class="factor-label">Stress levels</span>
+            <span class="factor-status" id="factorStress">—</span>
+          </div>
+          <div class="factor">
+            <span class="factor-label">Reported emotions</span>
+            <span class="factor-status" id="factorEmotion">—</span>
+          </div>
+          <div class="factor">
+            <span class="factor-label">Workload</span>
+            <span class="factor-status" id="factorWorkload">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row"><h3>Recent self-reported stress</h3><button type="button" class="text-btn" data-go="progress">Full history →</button></div>
+        <div class="chart-wrap">
+          <canvas id="riskHistoryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ideas to consider</h3>
+        <div id="riskAlerts">
+          <p class="empty-state">General suggestions are available in Recovery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Recovery Planner -->
+    <section class="page" id="page-recovery">
+      <div class="page-header">
+        <h2>Personalized Recovery Planner</h2>
+        <p class="subtitle">Flexible suggestions based on your recent patterns. Adjust them to fit your life — no pressure.</p>
+      </div>
+
+      <div class="card" id="recoveryIntro">
+        <p id="recoveryMessage">Log a few days of data so we can tailor recovery ideas for you. In the meantime, try the general wellness tips below.</p>
+      </div>
+
+      <div class="card">
+        <h3>Recommended Activities</h3>
+        <div class="recovery-list" id="recoveryList"></div>
+      </div>
+
+      <div class="card">
+        <h3>Daily Recovery Goals</h3>
+        <div class="checklist" id="recoveryChecklist"></div>
+        <button type="button" class="btn secondary" id="resetChecklistBtn" style="margin-top: 1rem;">Reset checklist for today</button>
+      </div>
+
+      <div class="card">
+        <h3>Progress Today</h3>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="recoveryProgressBar"></div>
+        </div>
+        <p class="muted" id="recoveryProgressText">0 of 0 goals completed</p>
+      </div>
+    </section>
+
+    <!-- PAGE: Progress -->
+    <section class="page" id="page-progress">
+      <div class="page-header">
+        <h2>Progress &amp; History</h2>
+        <p class="subtitle">See how your study, sleep, stress, and mood have changed over time.</p>
+      </div>
+
+      <div class="filter-row">
+        <label for="progressRange">Range:</label>
+        <select id="progressRange">
+          <option value="7">Last 7 days</option>
+          <option value="14">Last 14 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="all">All time</option>
+        </select>
+      </div>
+
+      <div class="card-grid">
+        <div class="card chart-card">
+          <h3>Study Hours</h3>
+          <div class="chart-wrap"><canvas id="progStudyChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Sleep Hours</h3>
+          <div class="chart-wrap"><canvas id="progSleepChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Stress Level</h3>
+          <div class="chart-wrap"><canvas id="progStressChart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Emotion Frequency</h3>
+          <div class="chart-wrap"><canvas id="progEmotionChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Weekly / Monthly Snapshot</h3>
+        <div class="summary-grid" id="progressSummary">
+          <div class="summary-item"><span class="label">Avg study</span><span class="val" id="sumStudy">—</span></div>
+          <div class="summary-item"><span class="label">Avg sleep</span><span class="val" id="sumSleep">—</span></div>
+          <div class="summary-item"><span class="label">Avg stress</span><span class="val" id="sumStress">—</span></div>
+          <div class="summary-item"><span class="label">Most common mood</span><span class="val" id="sumMood">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Wellness Toolkit -->
+    <section class="page" id="page-wellness">
+      <div class="page-header">
+        <h2>Wellness Toolkit</h2>
+        <p class="subtitle">Short practices to reset your mind and body between study sessions.</p>
+      </div>
+
+      <div class="card wellness-hero">
+        <h3>Guided Breathing</h3>
+        <p>Follow the circle. Breathe in as it expands, out as it shrinks.</p>
+        <div class="breath-container">
+          <div class="breath-circle" id="breathCircle">
+            <span id="breathText">Tap Start</span>
+          </div>
+        </div>
+        <div class="breath-controls">
+          <button type="button" class="btn primary" id="breathStart">Start</button>
+          <button type="button" class="btn secondary" id="breathStop" disabled>Stop</button>
+        </div>
+        <p class="muted">Breathe comfortably; stop whenever you want.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Focus &amp; Break Timer</h3>
+          <p>Choose a focus session or a short break. The timer is optional.</p>
+          <div class="timer-display" id="timerDisplay">05:00</div>
+          <div class="timer-presets">
+            <button type="button" class="chip selected" data-mins="5">5 min break</button>
+            <button type="button" class="chip" data-mins="10">10 min break</button>
+            <button type="button" class="chip" data-mins="15">15 min break</button>
+          <button type="button" class="chip" data-mins="25">25 min focus</button>
+          </div>
+          <div class="breath-controls">
+            <button type="button" class="btn primary" id="timerStart">Start Timer</button>
+            <button type="button" class="btn secondary" id="timerReset">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Mindfulness Moment</h3>
+          <p id="mindfulnessPrompt">Notice five things you can see right now. Take your time.</p>
+          <button type="button" class="btn secondary" id="newMindfulness">New prompt</button>
+        </div>
+      </div>
+
+      <div class="card support-card"><p class="eyebrow">YOU CAN ASK FOR SUPPORT</p><h3>Connect with someone you trust</h3><p>If school pressure feels difficult to manage, consider talking to a parent, trusted adult, teacher, school guidance counselor, or healthcare professional. RE:SET does not provide counseling or emergency monitoring.</p></div>
+      <div class="card">
+        <h3>Positive Daily Reminders</h3>
+        <div class="reminders" id="remindersList">
+          <blockquote>“Progress, not perfection.”</blockquote>
+          <blockquote>“Rest is part of the work.”</blockquote>
+          <blockquote>“You don’t have to do everything today.”</blockquote>
+        </div>
+        <button type="button" class="btn secondary" id="shuffleReminders">Shuffle reminders</button>
+      </div>
+    </section>
+
+    <!-- PAGE: Settings -->
+    <section class="page" id="page-settings">
+      <div class="page-header">
+        <h2>Settings</h2>
+        <p class="subtitle">Personalize your experience and manage locally stored records.</p>
+      </div>
+
+      <div class="card">
+        <h3>Appearance</h3>
+        <p class="muted" style="margin-bottom: 0.75rem;">Choose light or dark mode. Your choice is saved on this device.</p>
+        <div class="theme-row">
+          <button type="button" class="btn secondary theme-choice" id="themeLight" data-theme="light">Light mode</button>
+          <button type="button" class="btn secondary theme-choice" id="themeDark" data-theme="dark">Dark mode</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Profile</h3>
+        <div class="form-group">
+          <label for="userName">Display name</label>
+          <input type="text" id="userName" placeholder="Your name" maxlength="40">
+        </div>
+        <button type="button" class="btn primary" id="saveSettings">Save preferences</button>
+      </div>
+
+      <div class="card">
+        <h3>Data &amp; Privacy</h3>
+        <p class="muted">Your entries and tasks are stored in this browser, not a RE:SET server. They are not encrypted and may be visible to others using the same browser profile. Clearing browser data erases records. Export only when necessary and keep exported files private.</p>
+        <div class="settings-actions">
+          <button type="button" class="btn secondary" id="exportData">Export check-in data (JSON)</button>
+          <button type="button" class="btn secondary" id="backupData">Export private backup</button><button type="button" class="btn secondary" id="restoreData">Restore backup</button><input type="file" id="restoreFile" accept="application/json,.json" hidden><button type="button" class="btn danger" id="clearAllData">Clear all data</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>About RE:SET</h3>
+        <p><strong>RE:SET</strong> — Pause. Reflect. Recover. Restart.</p>
+        <p class="muted">A student-centered academic wellness and workload planning platform. Descriptive insights are not a validated burnout assessment or medical advice.</p>
+      </div>
+    </section>
+  </main>
+
+<nav class="mobile-nav" aria-label="Quick navigation"><button type="button" data-go="dashboard" class="mobile-link"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="9" rx="1" width="7" x="3" y="3"></rect><rect height="5" rx="1" width="7" x="14" y="3"></rect><rect height="9" rx="1" width="7" x="14" y="12"></rect><rect height="5" rx="1" width="7" x="3" y="16"></rect></svg><span>Home</span></button><button type="button" data-go="tracker" class="mobile-link"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="4" rx="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M8 12h8"></path><path d="M8 16h6"></path><path d="m16.5 13.5 1.5 1.5 2.5-2.5"></path></svg><span>Check-in</span></button><button type="button" data-go="planner" class="mobile-link"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"></path></svg><span>Plan</span></button><button type="button" data-go="risk" class="mobile-link"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg><span>Insights</span></button><button type="button" data-go="wellness" class="mobile-link"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"></path><path d="m18 15-2-2"></path><path d="m15 18-2-2"></path></svg><span>Toolkit</span></button></nav>
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
